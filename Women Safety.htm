@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Women Safety</title>
+<style>
+/* Fullscreen Gradient Animation */
+@keyframes bgGradient {
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+body {
+  margin:0; padding:0;
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+  display:flex; justify-content:center; align-items:center;
+  background: linear-gradient(-45deg,#ff4d6d,#ff758f,#ff9fa3,#ff4d6d);
+  background-size: 400% 400%;
+  animation: bgGradient 30s ease infinite;
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* Overlay */
+.overlay{
+  background:rgba(0,0,0,0.45);
+  position:absolute; top:0; left:0; width:100%; height:100%; z-index:1;
+}
+
+/* Particles Container */
+.particle-container{
+  position:absolute; top:0; left:0; width:100%; height:100%; z-index:0;
+  overflow:hidden;
+}
+.particle{
+  position:absolute; width:6px; height:6px; background:white; border-radius:50%;
+  opacity:0.6;
+  animation: floatLinear linear infinite;
+  animation-duration: calc(10s + var(--i)*2s);
+}
+@keyframes floatLinear {
+  0%{transform:translateY(100vh) translateX(0);}
+  50%{transform:translateY(-10vh) translateX(30px);}
+  100%{transform:translateY(100vh) translateX(0);}
+}
+
+/* Floating Icons */
+.iconParticle{
+  position:absolute; font-size:20px; opacity:0.8;
+  animation: floatIcon linear infinite alternate;
+}
+@keyframes floatIcon {
+  0%{transform:translateY(0) translateX(0);}
+  100%{transform:translateY(-120px) translateX(40px);}
+}
+
+/* Container */
+.container {
+  position:relative; z-index:2;
+  text-align:center; background: rgba(255,255,255,0.95);
+  padding:30px; border-radius:20px;
+  box-shadow:0 12px 40px rgba(0,0,0,0.45);
+  width:90%; max-width:480px;
+  animation: scaleIn 0.8s forwards;
+}
+@keyframes scaleIn {0%{transform:scale(0);}100%{transform:scale(1);}}
+.logo{
+  width:85px;height:85px;background:#ff4d6d;color:white;font-size:34px;font-weight:bold;
+  display:flex;justify-content:center;align-items:center;border-radius:50%;margin:0 auto 20px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.4);
+}
+h1{color:#ff4d6d;margin-bottom:22px;font-size:26px;}
+
+/* Buttons */
+.btn{
+  display:block;margin:14px 0;padding:14px 22px;background:linear-gradient(135deg,#ff4d6d,#ff758f); 
+  color:white;text-decoration:none;border-radius:14px;font-weight:bold; 
+  box-shadow:0 6px 14px rgba(0,0,0,0.3); transition:all 0.4s ease;
+}
+.btn:hover{
+  transform: scale(1.1) translateY(-4px); 
+  box-shadow:0 0 30px #ff4d6d,0 14px 26px rgba(0,0,0,0.35); 
+  background:linear-gradient(135deg,#ff758f,#ff9fa3);
+}
+
+/* QR Code */
+.qr-box{margin-top:22px;}
+.qr-box img{
+  width:150px;height:150px;border:3px solid #ff4d6d;border-radius:14px;background:white;
+  transition:all 0.4s ease;
+}
+.qr-box img:hover{
+  transform:scale(1.18) rotate(6deg); 
+  box-shadow:0 0 32px #ff4d6d;
+}
+.qr-text{margin-top:6px;font-size:13px;color:#333;}
+
+/* Safety Tips */
+.tips{ 
+  text-align:left;margin-top:22px;padding:16px;background:#fff7f9;
+  border-left:6px solid #ff4d6d;border-radius:14px;
+  opacity:0; transform:translateY(30px);
+  animation: fadeIn 2s forwards; animation-delay:0.5s;
+}
+@keyframes fadeIn {0%{opacity:0;transform:translateY(30px);}100%{opacity:1;transform:translateY(0);}}
+.tips h2{margin-top:0;font-size:18px;color:#ff4d6d;}
+.tips ul{margin:0;padding-left:18px;}
+.tips li{margin:6px 0;font-size:14px;color:#333;}
+
+/* Contact Form */
+.contact-form{
+  margin-top:22px;text-align:left;background:#fff7f9;padding:16px;
+  border-left:6px solid #ff4d6d;border-radius:14px;
+  opacity:0; transform:translateY(30px);
+  animation: fadeIn 2s forwards; animation-delay:1s;
+}
+.contact-form h2{color:#ff4d6d;margin-top:0;font-size:18px;}
+.contact-form input,.contact-form textarea{
+  width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:14px;transition:all 0.3s ease;
+}
+.contact-form input:focus,.contact-form textarea:focus{
+  border-color:#ff4d6d; box-shadow:0 0 12px rgba(255,77,109,0.6); outline:none;
+}
+.contact-form button{
+  background:linear-gradient(135deg,#ff4d6d,#ff758f);color:white;border:none;
+  padding:12px 16px;border-radius:14px;font-weight:bold;cursor:pointer;margin-top:8px;width:100%;
+  transition:all 0.4s ease;
+}
+.contact-form button:hover{
+  transform:scale(1.08) translateY(-2px); background:linear-gradient(135deg,#ff758f,#ff9fa3);
+}
+
+/* Music Visualizer */
+.music-visualizer{
+  display:flex; justify-content:center; align-items:flex-end;
+  gap:6px; height:60px; margin:20px auto; max-width:300px;
+}
+.music-visualizer .bar{
+  width:8px; background:#ff4d6d; border-radius:4px;
+  height:20px;
+  animation: pulse 0.6s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * 0.1s);
+}
+@keyframes pulse{
+  0%{transform: scaleY(0.5); background:#ff4d6d;}
+  50%{transform: scaleY(1.8); background:#ff758f;}
+  100%{transform: scaleY(0.5); background:#ff4d6d;}
+}
+
+/* Footer */
+footer{margin-top:10px;font-size:12px;color:#555;text-shadow:0 1px 2px rgba(0,0,0,0.1);}
+
+/* Responsive */
+@media(max-width:480px){
+  .logo{width:70px;height:70px;font-size:28px;} 
+  h1{font-size:22px;} 
+  .btn{padding:12px 16px;font-size:14px;} 
+  .qr-box img{width:130px;height:130px;} 
+  .tips h2,.contact-form h2{font-size:16px;} 
+  .tips li,.contact-form input,.contact-form textarea{font-size:13px;}
+}
+</style>
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<!-- Particle Container -->
+<div class="particle-container">
+  <div class="particle" style="--i:1; top:10%; left:15%;"></div>
+  <div class="particle" style="--i:2; top:40%; left:70%;"></div>
+  <div class="particle" style="--i:3; top:70%; left:30%;"></div>
+  <div class="particle" style="--i:4; top:80%; left:50%;"></div>
+  <div class="particle" style="--i:5; top:20%; left:90%;"></div>
+</div>
+
+<!-- Floating Icons -->
+<div class="iconParticle" style="top:25%; left:20%;">📞</div>
+<div class="iconParticle" style="top:50%; left:65%;">📍</div>
+<div class="iconParticle" style="top:75%; left:40%;">🚨</div>
+
+<div class="container">
+  <div class="logo">WS</div>
+  <h1>Women Safety</h1>
+
+  <a href="tel:+911234567890" class="btn">📞 Call Helpline</a>
+  <a href="https://wa.me/911234567890" class="btn" target="_blank">💬 WhatsApp Chat</a>
+  <a href="mailto:help@example.com" class="btn">📧 Email Us</a>
+  <a href="https://www.google.com/maps?q=police+station" class="btn" target="_blank">📍 Find Police Station</a>
+
+  <div class="qr-box">
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https://wa.me/911234567890" alt="QR Code">
+    <div class="qr-text">Scan to open WhatsApp Chat</div>
+  </div>
+
+  <div class="tips">
+    <h2>⚠️ Safety Tips</h2>
+    <ul>
+      <li>📞 हमेशा Emergency नंबर (112) save रखें।</li>
+      <li>🌙 रात को सुनसान जगह अकेले न जाएं।</li>
+      <li>📍 Trusted contacts को अपनी live location भेजें।</li>
+      <li>🚌 Public transport में सतर्क रहें।</li>
+      <li>🚨 जरूरत पड़ने पर तुरंत पुलिस/हेल्पलाइन से संपर्क करें।</li>
+    </ul>
+  </div>
+
+  <div class="contact-form">
+    <h2>📩 Contact Us</h2>
+    <form action="mailto:help@example.com" method="post" enctype="text/plain">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <textarea name="message" rows="4" placeholder="Your Message" required></textarea>
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <!-- Music Visualizer -->
+  <div class="music-visualizer">
+    <div class="bar" style="--i:1;"></div>
+    <div class="bar" style="--i:2;"></div>
+    <div class="bar" style="--i:3;"></div>
+    <div class="bar" style="--i:4;"></div>
+    <div class="bar" style="--i:5;"></div>
+    <div class="bar" style="--i:6;"></div>
+    <div class="bar" style="--i:7;"></div>
+  </div>
+
+  <footer>© 2025 Women Safety Project | Designed for Awareness</footer>
+</div>
+
+</body>
+</html>
